@@ -1,4 +1,4 @@
-Coletar vagas
+name: Coletar vagas
 on:
   schedule:
     - cron: '0 */6 * * *'
