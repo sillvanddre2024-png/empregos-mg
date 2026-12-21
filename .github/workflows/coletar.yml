@@ -1,4 +1,4 @@
-name: Coletar vagas
+#!/usr/bin/env python3
 on:
   schedule:
     - cron: '0 */6 * * *'
