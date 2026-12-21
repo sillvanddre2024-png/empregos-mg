@@ -31,6 +31,7 @@ AREAS = [
     ('Administrativo', ['administrativ', 'assistente', 'analista', 'secretari', 'recepcion', 'financeiro', 'contab', 'rh']),
 ]
 _robots = {}
+VER = {'confirmadas': 0, 'outra_cidade': 0, 'nao_abriu': 0, 'sj_sem_confirmar': 0, 'duplicadas_2_cidades': 0}
 STATS = {'rejeitadas': 0, 'sem_local': 0, 'ex': []}
 
 def norm(s):
@@ -205,17 +206,24 @@ def main():
                 elif nver[0] < MAX_VERIF:
                     nver[0] += 1
                     r = verificar(v['link'])
-                    if r and r['fora']: continue  # a vaga é de outra cidade
-                    if r and r['cidade']: v['c'], ok = r['cidade'], True
+                    if not r: VER['nao_abriu'] += 1
+                    if r and r['fora']:
+                        VER['outra_cidade'] += 1; continue  # a vaga é de outra cidade
+                    if r and r['cidade']: v['c'], ok = r['cidade'], True; VER['confirmadas'] += 1
                     if r and r['empresa']: v['e'] = r['empresa']
-                if not ok and f['cidade'] != LAV: continue  # sem confirmar a cidade, só mantém as de Lavras
+                if not ok and f['cidade'] != LAV:
+                    VER['sj_sem_confirmar'] += 1; continue  # sem confirmar a cidade, só mantém as de Lavras
             novas[v['link']] = dict(c=v['c'], g=v['g'], e=v['e'], a=area(v['g']), s=v['s'], d='', t=t, link=v['link'], fonte=f['fonte'], v=ok)
         time.sleep(3)
     for l in [l for l in novas if novas[l]['fonte'] in ('BNE', 'InfoJobs') and len(vistos.get(l, ())) > 1]:
-        del novas[l]  # apareceu nas páginas das duas cidades: provavelmente genérica
+        VER['duplicadas_2_cidades'] += 1; del novas[l]  # apareceu nas páginas das duas cidades: provavelmente genérica
     vagas = list(novas.values()) or [v for v in ant.values() if v['t'] >= lim]  # se tudo falhar, mantém as anteriores
     vagas.sort(key=lambda v: -v['t'])
     OUT.write_text(json.dumps(dict(atualizado=agora, vagas=vagas), ensure_ascii=False, indent=1), 'utf-8')
+    print('--- Resumo ---')
+    for k, n in sorted({(v['fonte'], v['c']): 0 for v in vagas}.items()):
+        print('  %s | %s: %d' % (k[0], k[1], sum(1 for v in vagas if (v['fonte'], v['c']) == k)))
+    print('  Conferência das vagas BNE/InfoJobs:', VER)
     print('Total:', len(vagas))
 
 if __name__ == '__main__':
