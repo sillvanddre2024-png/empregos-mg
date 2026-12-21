@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Empregos Lavras &amp; SJDR</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#0f766e">
+<style>
+*{box-sizing:border-box;font-family:system-ui,sans-serif}
+body{margin:0;background:#f1f5f9;color:#0f172a;padding-bottom:90px}
+header{background:#0f766e;color:#fff;padding:15px;position:sticky;top:0;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:800px;margin:auto}
+.tabs{display:flex;gap:8px;max-width:800px;margin:10px auto 0}
+.cbtn{flex:1;padding:10px;border:0;border-radius:8px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.2);color:#fff;font-size:.95rem}
+.cbtn.act{background:#fff;color:#0f766e}
+.box{max-width:800px;margin:15px auto;padding:0 15px}
+.ban{background:#d97706;color:#fff;padding:12px;border-radius:8px;margin-bottom:12px;font-size:.9rem}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:10px;font-size:16px;background:#fff;color:#0f172a}
+textarea{min-height:90px;resize:vertical}
+.flt{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}
+.chp{padding:6px 12px;border-radius:16px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;white-space:nowrap;color:#0f172a}
+.chp.act{background:#0f766e;color:#fff;border-color:#0f766e}
+.crd{background:#fff;border-radius:10px;padding:14px;margin-bottom:10px;border-left:4px solid #0f766e;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.btn{background:#0f766e;color:#fff;border:0;padding:9px 14px;border-radius:8px;font-weight:700;cursor:pointer;font-size:.95rem}
+a.btn{display:inline-block;text-decoration:none}
+.btn:disabled{background:#94a3b8;cursor:not-allowed}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px))}
+.nit{background:none;border:0;color:#64748b;font-weight:700;cursor:pointer;font-size:.95rem;padding:4px 8px}
+.nit.act{color:#0f766e}
+.hid{display:none}
+.tag{display:inline-block;background:#fef3c7;color:#92400e;border-radius:6px;padding:1px 6px;font-size:.7rem;font-weight:700;margin-left:4px}
+.msg{font-size:.85rem;margin:0 0 10px;font-weight:600;color:#0f766e}
+.msg.err{color:#b91c1c}
+.note{font-size:.8rem;color:#64748b;margin:0 0 12px}
+.ver{text-align:center;font-size:.75rem;color:#94a3b8;margin:18px 0 0}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><strong>Empregos Regional MG</strong><button type="button" class="btn" style="background:#f59e0b;color:#000" data-tab="anunciar">+ Vaga</button></div>
+<div class="tabs">
+<button type="button" class="cbtn act" data-city="Lavras">Lavras - MG</button>
+<button type="button" class="cbtn" data-city="São João Del Rei">São João Del Rei - MG</button>
+</div>
+</header>
+
+<div class="box">
+<div id="t-vagas">
+<div class="ban">Vagas dos últimos 30 dias em Lavras e São João Del Rei, reunidas de RHs, BNE e outros sites. Toque na vaga para abrir o site de origem.</div>
+<input id="q" type="search" placeholder="Buscar cargo ou empresa..." autocomplete="off">
+<div class="flt">
+<button type="button" class="chp act" data-area="Todas">Todas</button>
+<button type="button" class="chp" data-area="Comércio">Comércio</button>
+<button type="button" class="chp" data-area="Indústria">Indústria</button>
+<button type="button" class="chp" data-area="Administrativo">Administrativo</button>
+<button type="button" class="chp" data-area="Estágio">Estágio</button>
+<button type="button" class="chp" data-area="Outras">Outras</button>
+</div>
+<div id="st" style="font-size:.85rem;color:#475569;margin-bottom:8px;font-weight:600"></div>
+<div id="lst"></div>
+</div>
+
+<div id="t-anunciar" class="hid crd">
+<h3>Nova Vaga</h3>
+<p class="note">A vaga publicada fica salva neste aparelho. Para aparecer para outras pessoas, o app precisa de um servidor de dados.</p>
+<select id="vc"><option>Lavras</option><option>São João Del Rei</option></select>
+<input id="vg" placeholder="Cargo *">
+<input id="ve" placeholder="Empresa *">
+<select id="va"><option>Comércio</option><option>Indústria</option><option>Administrativo</option><option>Estágio</option></select>
+<input id="vs" placeholder="Salário">
+<input id="vw" type="tel" inputmode="numeric" placeholder="WhatsApp RH (DDD+Número)">
+<textarea id="vd" placeholder="Descrição e requisitos"></textarea>
+<div id="msg-add" class="msg" role="status"></div>
+<button type="button" class="btn" style="width:100%" data-act="add">Publicar Vaga</button>
+</div>
+
+<div id="t-cv" class="hid crd">
+<h3>Meu Currículo</h3>
+<input id="cn" placeholder="Nome completo">
+<input id="ct" type="tel" inputmode="numeric" placeholder="WhatsApp">
+<input id="ce" placeholder="Escolaridade">
+<textarea id="cx" placeholder="Experiência profissional"></textarea>
+<div id="msg-cv" class="msg" role="status"></div>
+<button type="button" class="btn" style="width:100%" data-act="cv">Salvar Currículo</button>
+<div id="cvp" style="margin-top:10px;font-size:.85rem"></div>
+</div>
+
+<div class="ver" id="ver"></div>
+</div>
+
+<nav class="nav">
+<button type="button" class="nit act" id="n-vagas" data-tab="vagas">Vagas (30d)</button>
+<button type="button" class="nit" id="n-cv" data-tab="cv">Currículo</button>
+<button type="button" class="nit" id="n-anunciar" data-tab="anunciar">Anunciar</button>
+</nav>
+
+<script>
+(function () {
+  'use strict';
+
+  var DAY = 86400000;
+  var VERSION = '6';
+  var KEY_JOBS = 'vagas_usuario_v5';
+  var KEY_CV = 'cv4';
+  var state = { city: 'Lavras', area: 'Todas' };
+  var shown = [];
+
+  function $(id) { return document.getElementById(id); }
+
+  function load(k, def) {
+    try { var raw = localStorage.getItem(k); return raw == null ? def : JSON.parse(raw); }
+    catch (e) { return def; }
+  }
+  function save(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); return true; }
+    catch (e) { return false; }
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function norm(s) {
+    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function say(id, text, isErr) {
+    var el = $(id);
+    el.textContent = text || '';
+    el.className = 'msg' + (isErr ? ' err' : '');
+  }
+  // Aceita DDD+número (10 ou 11 dígitos) ou já com 55. Devolve '' se for inválido.
+  function waNumber(w) {
+    var n = String(w || '').replace(/\D/g, '');
+    if (n.length >= 12 && n.indexOf('55') === 0) return n;
+    if (n.length === 10 || n.length === 11) return '55' + n;
+    return '';
+  }
+
+  // Vagas coletadas de outros sites (geradas pelo coletor em vagas.json).
+  var ext = [];
+  var atualizado = 0;
+
+  // Vagas publicadas pelo usuário (só estas vão para o localStorage).
+  var mine = load(KEY_JOBS, null);
+  if (!Array.isArray(mine)) {
+    // Migração única: aproveita vagas reais da versão antiga, descartando as de exemplo.
+    var old = load('j_mg4', []);
+    mine = Array.isArray(old) ? old.filter(function (j) {
+      return j && j.g && j.e && !/^(35|32)99999000[1-4]$/.test(String(j.w || ''));
+    }) : [];
+    save(KEY_JOBS, mine);
+  }
+
+  function syncButtons() {
+    document.querySelectorAll('.cbtn').forEach(function (b) {
+      b.classList.toggle('act', b.getAttribute('data-city') === state.city);
+    });
+    document.querySelectorAll('.chp').forEach(function (b) {
+      b.classList.toggle('act', b.getAttribute('data-area') === state.area);
+    });
+  }
+
+  function draw() {
+    var q = norm($('q').value.trim());
+    var lim = Date.now() - 30 * DAY;
+    var f = ext.concat(mine).filter(function (j) {
+      return j.c === state.city &&
+        (!j.t || j.t >= lim) &&
+        (state.area === 'Todas' || j.a === state.area) &&
+        (!q || norm(j.g).indexOf(q) > -1 || norm(j.e).indexOf(q) > -1);
+    }).sort(function (a, b) { return (b.t || 0) - (a.t || 0); });
+
+    shown = f;
+    $('st').textContent = 'Vagas em ' + state.city + ' (últimos 30 dias): ' + f.length;
+    var l = $('lst');
+    if (!f.length) {
+      l.innerHTML = '<div class="crd">Nenhuma vaga encontrada. Tente outro filtro ou toque em “+ Vaga” para anunciar.</div>';
+      return;
+    }
+    l.innerHTML = f.map(function (j, i) {
+      var dias = Math.floor((Date.now() - (j.t || Date.now())) / DAY);
+      var quando = dias <= 0 ? 'Hoje' : 'Há ' + dias + 'd';
+      var btn;
+      if (j.link && /^https?:\/\//.test(j.link)) btn = '<a class="btn" target="_blank" rel="noopener noreferrer" href="' + esc(j.link) + '">Ver vaga em ' + esc(j.fonte || 'site') + '</a>';
+      else if (!waNumber(j.w)) btn = '<button type="button" class="btn" disabled>Sem WhatsApp informado</button>';
+      else btn = '<button type="button" class="btn" data-zap="' + i + '">Candidatar pelo WhatsApp</button>';
+      return '<div class="crd">' +
+        '<small style="color:#0f766e;font-weight:700">' + esc(j.a) + ' • ' + quando + (j.fonte ? '<span class="tag">' + esc(j.fonte) + '</span>' : '') + '</small>' +
+        '<h4 style="margin:4px 0">' + esc(j.g) + (j.s ? ' - ' + esc(j.s) : '') + '</h4>' +
+        '<div style="font-size:.85rem;color:#475569">' + esc(j.e) + ' (' + esc(j.c) + ')</div>' +
+        (j.d ? '<p style="font-size:.9rem;margin:8px 0">' + esc(j.d) + '</p>' : '<div style="height:8px"></div>') +
+        btn + '</div>';
+    }).join('');
+  }
+
+  function setCity(c) { state.city = c; syncButtons(); draw(); }
+  function setArea(a) { state.area = a; syncButtons(); draw(); }
+
+  function tab(x) {
+    ['vagas', 'anunciar', 'cv'].forEach(function (k) {
+      $('t-' + k).classList.toggle('hid', k !== x);
+      $('n-' + k).classList.toggle('act', k === x);
+    });
+    if (x === 'cv') lcv();
+    window.scrollTo(0, 0);
+  }
+
+  function addJob() {
+    var g = $('vg').value.trim(), e = $('ve').value.trim(), c = $('vc').value;
+    var wRaw = $('vw').value.trim(), w = wRaw.replace(/\D/g, '');
+    if (!g || !e) { say('msg-add', 'Preencha cargo e empresa.', true); return; }
+    if (wRaw && !waNumber(w)) { say('msg-add', 'WhatsApp inválido. Use DDD + número, por exemplo 35999998888.', true); return; }
+    mine.unshift({
+      c: c, g: g, e: e, a: $('va').value,
+      s: $('vs').value.trim() || 'A combinar',
+      w: w, d: $('vd').value.trim(), t: Date.now()
+    });
+    var ok = save(KEY_JOBS, mine);
+    ['vg', 've', 'vs', 'vw', 'vd'].forEach(function (id) { $(id).value = ''; });
+    say('msg-add', ok ? '' : 'Não foi possível salvar neste aparelho.', !ok);
+    $('q').value = '';
+    state.area = 'Todas';
+    setCity(c);
+    tab('vagas');
+  }
+
+  function saveCv() {
+    var v = { n: $('cn').value.trim(), t: $('ct').value.trim(), e: $('ce').value.trim(), x: $('cx').value.trim() };
+    var ok = save(KEY_CV, v);
+    lcv();
+    say('msg-cv', ok ? 'Currículo salvo!' : 'Não foi possível salvar neste aparelho.', !ok);
+  }
+
+  function lcv() {
+    var v = load(KEY_CV, null);
+    if (!v) return;
+    $('cn').value = v.n || ''; $('ct').value = v.t || '';
+    $('ce').value = v.e || ''; $('cx').value = v.x || '';
+    $('cvp').textContent = v.n ? 'Salvo: ' + v.n + ' | ' + (v.t || '-') + ' | ' + (v.e || '-') : '';
+  }
+
+  function zap(i) {
+    var j = shown[i];
+    if (!j) return;
+    var n = waNumber(j.w);
+    if (!n) return;
+    var v = load(KEY_CV, null);
+    var m = 'Olá, tenho interesse na vaga de ' + j.g + ' (' + j.e + ').';
+    if (v && v.n) {
+      m += '\n\nCurrículo:\nNome: ' + v.n;
+      if (v.t) m += '\nWhatsApp: ' + v.t;
+      if (v.e) m += '\nEscolaridade: ' + v.e;
+      if (v.x) m += '\nExperiência: ' + v.x;
+    }
+    var url = 'https://wa.me/' + n + '?text=' + encodeURIComponent(m);
+    var win = window.open(url, '_blank');
+    if (!win) location.href = url;
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest('[data-tab],[data-city],[data-area],[data-act],[data-zap]');
+    if (!t) return;
+    if (t.hasAttribute('data-tab')) tab(t.getAttribute('data-tab'));
+    else if (t.hasAttribute('data-city')) setCity(t.getAttribute('data-city'));
+    else if (t.hasAttribute('data-area')) setArea(t.getAttribute('data-area'));
+    else if (t.hasAttribute('data-zap')) zap(parseInt(t.getAttribute('data-zap'), 10));
+    else if (t.getAttribute('data-act') === 'add') addJob();
+    else if (t.getAttribute('data-act') === 'cv') saveCv();
+  });
+  $('q').addEventListener('input', draw);
+
+  function rotuloVersao() {
+    $('ver').textContent = 'Versão ' + VERSION + (atualizado ? ' • vagas atualizadas em ' + new Date(atualizado).toLocaleString('pt-BR') : '');
+  }
+  rotuloVersao();
+  draw();
+  fetch('./vagas.json', { cache: 'no-cache' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) { ext = Array.isArray(d.vagas) ? d.vagas : []; atualizado = d.atualizado || 0; rotuloVersao(); draw(); })
+    .catch(function () {});
+
+  // Service Worker: registra e recarrega uma vez quando uma versão nova assume o controle.
+  if ('serviceWorker' in navigator) {
+    var tinhaControle = !!navigator.serviceWorker.controller;
+    var recarregou = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!tinhaControle || recarregou) return;
+      recarregou = true;
+      location.reload();
+    });
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+        .then(function (reg) { return reg.update(); })
+        .catch(function () {});
+    });
+  }
+})();
+</script>
+</body>
+</html>
