@@ -11,13 +11,17 @@ from urllib.parse import urljoin, urlparse
 UA = 'EmpregosMG-Coletor/1.0 (projeto pessoal; respeita robots.txt)'
 OUT = Path(__file__).resolve().parent.parent / 'vagas.json'
 DIAS = 30
+MAX_VERIF = 60  # páginas de vaga abertas por execução (BNE/InfoJobs)
 LAV, SJ = 'Lavras', 'São João Del Rei'
 
 FONTES = [
+    {'fonte': 'RHF Talentos', 'tipo': 'pandape', 'cidade': LAV, 'url': 'https://rhflavras.pandape.infojobs.com.br/'},
+    {'fonte': 'Global RH', 'tipo': 'global', 'cidade': LAV, 'url': 'https://www.rhglobalconsultoria.com.br/vagas.php'},
     {'fonte': 'BNE', 'cidade': LAV, 'url': 'https://www.bne.com.br/vagas-de-emprego-em-lavras-mg'},
     {'fonte': 'BNE', 'cidade': SJ, 'url': 'https://www.bne.com.br/vagas-de-emprego-em-sao-joao-del-rei-mg'},
     {'fonte': 'InfoJobs', 'cidade': LAV, 'url': 'https://www.infojobs.com.br/empregos-em-lavras,-mg.aspx'},
     {'fonte': 'InfoJobs', 'cidade': SJ, 'url': 'https://www.infojobs.com.br/empregos-em-sao-joao-del-rei,-mg.aspx'},
+    # SINE-MG (Painel de Vagas) e Prefeitura de Lavras: acrescentar quando a URL/API for confirmada.
 ]
 
 AREAS = [
@@ -108,28 +112,107 @@ def extrair(html, f):
             vagas.append(dict(c=f['cidade'], g=txt, e='', s='', t=None, link=urljoin(f['url'], href)))
     return vagas
 
+MESES = {'jan': 1, 'fev': 2, 'mar': 3, 'abr': 4, 'mai': 5, 'jun': 6, 'jul': 7, 'ago': 8, 'set': 9, 'out': 10, 'nov': 11, 'dez': 12}
+
+def cidade_de(txt):
+    n = norm(txt)
+    if 'lavras' in n: return LAV
+    if 'sao joao del' in n: return SJ
+    return None
+
+def ms(y, m, d):
+    try: return int(datetime(y, m, d).timestamp() * 1000)
+    except Exception: return None
+
+def extrair_pandape(html, f):
+    """Página de vagas da RHF no Pandapé: cada vaga é um link /Detail/NNN com cargo, cidade e data."""
+    vagas, hoje = [], datetime.now()
+    for href, inner in re.findall(r'<a[^>]+href="([^"]*/Detail/\d+[^"]*)"[^>]*>(.*?)</a>', html, re.S | re.I):
+        txt = re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', inner))).strip()
+        m = re.match(r'(.+?)\s+(Lavras|S[ãa]o Jo[ãa]o del[- ]Rei)\s*-\s*MG\b', txt, re.I)
+        if not m: continue
+        sal = re.search(r'R\$\s*[\d.]+,\d{2}', txt)
+        d = re.search(r'\b(\d{1,2})\s+(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\b', txt, re.I)
+        t = None
+        if d:
+            mes = MESES[d.group(2).lower()]
+            ano = hoje.year if mes <= hoje.month else hoje.year - 1
+            t = ms(ano, mes, int(d.group(1)))
+        vagas.append(dict(c=cidade_de(m.group(2)), g=m.group(1).strip(), e='RHF Talentos', s=sal.group(0) if sal else '', t=t, link=urljoin(f['url'], unescape(href))))
+    return vagas
+
+def extrair_global(html, f):
+    """Página de vagas da Global RH: #código | cargo | cidade | SALÁRIO | data."""
+    texto = unescape(re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', html, flags=re.S | re.I))
+    texto = re.sub(r'\s*\n\s*', '|', re.sub(r'<[^>]+>', '\n', texto))
+    links = [unescape(l) for l in re.findall(r'href="([^"]*direciona\.php\?vaga=\d+[^"]*)"', html)]
+    vagas = []
+    for i, m in enumerate(re.finditer(r'#\d+\|([^|]+)\|([^|]+)\|SAL[ÁA]RIO:\|?\s*([^|]*)\|(\d{2})/(\d{2})/(\d{4})', texto)):
+        cid = cidade_de(m.group(2))
+        if not cid: continue
+        sal = m.group(3).strip()
+        vagas.append(dict(c=cid, g=m.group(1).strip(), e='Global Consultoria em RH', s=sal[:30] if sal.startswith('R$') else '',
+                          t=ms(int(m.group(6)), int(m.group(5)), int(m.group(4))), link=urljoin(f['url'], links[i]) if i < len(links) else f['url']))
+    return vagas
+
+def verificar(link):
+    """Abre a página da vaga e lê cidade e empresa reais (dados JobPosting). None se não conseguir."""
+    try:
+        if not permitido(link): return None
+        html = baixar(link); time.sleep(1)
+    except Exception:
+        return None
+    for bloco in re.findall(r'<script[^>]+ld\+json[^>]*>(.*?)</script>', html, re.S | re.I):
+        try: dados = json.loads(unescape(bloco))
+        except Exception: continue
+        for j in achar_jobs(dados, []):
+            loc = j.get('jobLocation')
+            loc = loc[0] if isinstance(loc, list) and loc else loc
+            cid = ((loc or {}).get('address') or {}).get('addressLocality') if isinstance(loc, dict) else None
+            org = j.get('hiringOrganization')
+            emp = org.get('name', '') if isinstance(org, dict) else ''
+            c = cidade_de(cid) if cid else None
+            return dict(cidade=c, fora=bool(cid) and not c, empresa=emp)
+    return None
+
 def main():
     agora = int(time.time() * 1000)
     lim = agora - DIAS * 86400000
     try: ant = {v['link']: v for v in json.loads(OUT.read_text('utf-8')).get('vagas', [])}
     except Exception: ant = {}
-    novas = {}
+    novas, vistos, nver = {}, {}, [0]
     for f in FONTES:
+        generico = f.get('tipo') not in ('pandape', 'global')
         try:
             if not permitido(f['url']):
                 print('robots.txt não permite:', f['url']); continue
             STATS.update(rejeitadas=0, sem_local=0, ex=[])
-            itens = extrair(baixar(f['url']), f)
+            itens = {'pandape': extrair_pandape, 'global': extrair_global}.get(f.get('tipo'), extrair)(baixar(f['url']), f)
             print(f['fonte'], f['cidade'], len(itens), 'aceitas |', STATS['rejeitadas'], 'de outras cidades |', STATS['sem_local'], 'sem localização')
             for v in itens[:3]: print('   ok:', v['c'], '|', v['g'][:40], '|', v['e'][:25])
             for x in STATS['ex'][:3]: print('   ', x)
         except Exception as e:
             print('ERRO', f['fonte'], f['cidade'], e); continue
         for v in itens:
+            vistos.setdefault(v['link'], set()).add(f['cidade'])
+            v['g'] = re.sub(r'^Vaga de\s+', '', v['g'], flags=re.I)
             t = v['t'] or ant.get(v['link'], {}).get('t') or agora  # sem data: usa 1ª vez que foi vista
             if t < lim or v['link'] in novas: continue
-            novas[v['link']] = dict(c=v['c'], g=v['g'], e=v['e'], a=area(v['g']), s=v['s'], d='', t=t, link=v['link'], fonte=f['fonte'])
+            ok = not generico
+            if generico:
+                a = ant.get(v['link'])
+                if a and a.get('v'): v['c'], v['e'], ok = a['c'], a['e'], True
+                elif nver[0] < MAX_VERIF:
+                    nver[0] += 1
+                    r = verificar(v['link'])
+                    if r and r['fora']: continue  # a vaga é de outra cidade
+                    if r and r['cidade']: v['c'], ok = r['cidade'], True
+                    if r and r['empresa']: v['e'] = r['empresa']
+                if not ok and f['cidade'] != LAV: continue  # sem confirmar a cidade, só mantém as de Lavras
+            novas[v['link']] = dict(c=v['c'], g=v['g'], e=v['e'], a=area(v['g']), s=v['s'], d='', t=t, link=v['link'], fonte=f['fonte'], v=ok)
         time.sleep(3)
+    for l in [l for l in novas if novas[l]['fonte'] in ('BNE', 'InfoJobs') and len(vistos.get(l, ())) > 1]:
+        del novas[l]  # apareceu nas páginas das duas cidades: provavelmente genérica
     vagas = list(novas.values()) or [v for v in ant.values() if v['t'] >= lim]  # se tudo falhar, mantém as anteriores
     vagas.sort(key=lambda v: -v['t'])
     OUT.write_text(json.dumps(dict(atualizado=agora, vagas=vagas), ensure_ascii=False, indent=1), 'utf-8')
