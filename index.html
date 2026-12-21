@@ -60,6 +60,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <button type="button" class="chp" data-area="Outras">Outras</button>
 </div>
 <div id="st" style="font-size:.85rem;color:#475569;margin-bottom:8px;font-weight:600"></div>
+<div class="crd" style="border-left-color:#d97706">
+<strong>Vagas do SINE (Governo de Minas)</strong>
+<p class="note" style="margin:6px 0 10px">O painel oficial do SINE mostra as vagas de todo o estado. Depois de abrir, filtre pelo município (Lavras ou São João del Rei).</p>
+<a class="btn" target="_blank" rel="noopener noreferrer" href="https://app.powerbi.com/view?r=eyJrIjoiODdjNTk0MDctOWNlMy00NmExLWIzNTQtMTEyODRkYmIzZGFiIiwidCI6ImMwZTY1MzllLThjZGUtNDZlNy1hOTc4LWI1YTNmZTlmMGMzOSJ9">Abrir Painel de Vagas do SINE</a>
+<a class="btn" style="background:#475569;margin-left:6px" target="_blank" rel="noopener noreferrer" href="https://empregabrasil.mte.gov.br/">Emprega Brasil</a>
+<p class="note" style="margin:10px 0 0">Atendimento presencial em Lavras: UAI, Praça Monsenhor Domingos Pinheiro, 79, Centro. Telefone 155 (confirme o horário antes de ir).</p>
+</div>
 <div id="lst"></div>
 </div>
 
@@ -102,7 +109,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   'use strict';
 
   var DAY = 86400000;
-  var VERSION = '6';
+  var VERSION = '7';
   var KEY_JOBS = 'vagas_usuario_v5';
   var KEY_CV = 'cv4';
   var state = { city: 'Lavras', area: 'Todas' };
