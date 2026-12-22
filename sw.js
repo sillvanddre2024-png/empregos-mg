@@ -1,6 +1,6 @@
 // Service Worker - Empregos Lavras & SJDR
 // Troque o número da versão sempre que quiser forçar a atualização do cache.
-const CACHE = 'vagas-mg-v7';
+const CACHE = 'vagas-mg-v8';
 const ARQUIVOS = [
   './',
   './index.html',
