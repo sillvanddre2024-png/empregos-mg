@@ -11,7 +11,7 @@ from urllib.parse import urljoin, urlparse
 UA = 'EmpregosMG-Coletor/1.0 (projeto pessoal; respeita robots.txt)'
 OUT = Path(__file__).resolve().parent.parent / 'vagas.json'
 DIAS = 30
-MAX_VERIF = 60  # páginas de vaga abertas por execução (BNE/InfoJobs)
+MAX_VERIF = 120 # páginas de vaga abertas por execução (BNE/InfoJobs)
 LAV, SJ = 'Lavras', 'São João Del Rei'
 
 FONTES = [
