@@ -11,7 +11,8 @@ from urllib.parse import urljoin, urlparse
 UA = 'EmpregosMG-Coletor/1.0 (projeto pessoal; respeita robots.txt)'
 OUT = Path(__file__).resolve().parent.parent / 'vagas.json'
 DIAS = 30
-MAX_VERIF = 120 # páginas de vaga abertas por execução (BNE/InfoJobs)
+MAX_VERIF = 500  # páginas de vaga abertas por execução (BNE/InfoJobs)
+MAX_PAGINAS = 15  # páginas da lista do BNE por cidade
 LAV, SJ = 'Lavras', 'São João Del Rei'
 
 FONTES = [
@@ -179,11 +180,32 @@ def verificar(link):
             return dict(cidade=c, fora=bool(cid) and not c, empresa=emp, data=data_ms(j.get('datePosted')), salario=salario(j))
     return None
 
+def listar(f):
+    """Lê a lista da fonte. No BNE segue ?Page=2, 3... até não aparecer vaga nova."""
+    ler = {'pandape': extrair_pandape, 'global': extrair_global}.get(f.get('tipo'), extrair)
+    itens = ler(baixar(f['url']), f)
+    if f['fonte'] != 'BNE': return itens
+    links = {v['link'] for v in itens}
+    for n in range(2, MAX_PAGINAS + 1):
+        url = '%s?Page=%d' % (f['url'], n)
+        if not permitido(url):
+            print('   robots.txt não permite:', url); break
+        time.sleep(2)
+        try: novos = [v for v in ler(baixar(url), f) if v['link'] not in links]
+        except Exception as e:
+            print('   parou na página', n, e); break
+        if not novos: break
+        links.update(v['link'] for v in novos)
+        itens += novos
+    return itens
+
 def main():
     agora = int(time.time() * 1000)
     lim = agora - DIAS * 86400000
-    try: ant = {v['link']: v for v in json.loads(OUT.read_text('utf-8')).get('vagas', [])}
-    except Exception: ant = {}
+    try: antes = json.loads(OUT.read_text('utf-8'))
+    except Exception: antes = {}
+    ant = {v['link']: v for v in antes.get('vagas', [])}
+    velhas, velhas_ant = {}, antes.get('velhas', {})  # vagas vencidas já conferidas: não abrir de novo
     novas, vistos, nver = {}, {}, [0]
     for f in FONTES:
         generico = f.get('tipo') not in ('pandape', 'global')
@@ -191,7 +213,7 @@ def main():
             if not permitido(f['url']):
                 print('robots.txt não permite:', f['url']); continue
             STATS.update(rejeitadas=0, sem_local=0, ex=[])
-            itens = {'pandape': extrair_pandape, 'global': extrair_global}.get(f.get('tipo'), extrair)(baixar(f['url']), f)
+            itens = listar(f)
             print(f['fonte'], f['cidade'], len(itens), 'aceitas |', STATS['rejeitadas'], 'de outras cidades |', STATS['sem_local'], 'sem localização')
             for v in itens[:3]: print('   ok:', v['c'], '|', v['g'][:40], '|', v['e'][:25])
             for x in STATS['ex'][:3]: print('   ', x)
@@ -201,6 +223,8 @@ def main():
             vistos.setdefault(v['link'], set()).add(f['cidade'])
             v['g'] = re.sub(r'^Vaga de\s+', '', v['g'], flags=re.I)
             if v['link'] in novas: continue
+            if v['link'] in velhas_ant:
+                velhas[v['link']] = velhas_ant[v['link']]; continue
             a = ant.get(v['link'])
             t, est, ok = v['t'], False, not generico
             if generico:
@@ -221,14 +245,16 @@ def main():
                     VER['sj_sem_confirmar'] += 1; continue  # sem confirmar a cidade, só mantém as de Lavras
             if not t:  # a fonte não informou a data: usa a 1ª vez que a vaga foi vista
                 t, est = (a['t'] if a else agora), True
-            if t < lim: continue
+            if t < lim:
+                if generico: velhas[v['link']] = t
+                continue
             novas[v['link']] = dict(c=v['c'], g=v['g'], e=v['e'], a=area(v['g']), s=v['s'], d='', t=t, est=est, link=v['link'], fonte=f['fonte'], v=ok)
         time.sleep(3)
-    for l in [l for l in novas if novas[l]['fonte'] in ('BNE', 'InfoJobs') and len(vistos.get(l, ())) > 1]:
+    for l in [l for l in novas if novas[l]['fonte'] in ('BNE', 'InfoJobs') and not novas[l]['v'] and len(vistos.get(l, ())) > 1]:
         VER['duplicadas_2_cidades'] += 1; del novas[l]  # apareceu nas páginas das duas cidades: provavelmente genérica
     vagas = list(novas.values()) or [v for v in ant.values() if v['t'] >= lim]  # se tudo falhar, mantém as anteriores
     vagas.sort(key=lambda v: -v['t'])
-    OUT.write_text(json.dumps(dict(atualizado=agora, vagas=vagas), ensure_ascii=False, indent=1), 'utf-8')
+    OUT.write_text(json.dumps(dict(atualizado=agora, vagas=vagas, velhas=velhas or velhas_ant), ensure_ascii=False, indent=1), 'utf-8')
     print('--- Resumo ---')
     for k, n in sorted({(v['fonte'], v['c']): 0 for v in vagas}.items()):
         print('  %s | %s: %d' % (k[0], k[1], sum(1 for v in vagas if (v['fonte'], v['c']) == k)))
