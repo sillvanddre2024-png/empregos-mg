@@ -24,11 +24,14 @@ FONTES = [
     # SINE-MG (Painel de Vagas) e Prefeitura de Lavras: acrescentar quando a URL/API for confirmada.
 ]
 
+# Mesma ordem do index.html: a primeira categoria que combinar vence.
 AREAS = [
-    ('Estágio', ['estagi', 'aprendiz', 'trainee']),
-    ('Indústria', ['produc', 'industri', 'operador', 'mecanic', 'soldador', 'montador', 'manutenc', 'eletricista', 'pedreiro', 'servente', 'pintor']),
-    ('Comércio', ['vendedor', 'vendas', 'caixa', 'atendente', 'balconista', 'repositor', 'promotor', 'garcom', 'loja']),
-    ('Administrativo', ['administrativ', 'assistente', 'analista', 'secretari', 'recepcion', 'financeiro', 'contab', 'rh']),
+    ('Estágio', r'\b(estagi|aprendiz|trainee)'),
+    ('Saúde', r'\b(farmac|enferm|medic|dentista|fisioterap|nutricion|psicolog|cuidador)'),
+    ('Comércio', r'\b(vend|caixa|balconista|repositor|promotor|loja|comercial|corretor|frentista)'),
+    ('Administrativo', r'\b(administrativ|assistente|analista|secretar|recepcion|financeir|contab|departamento pessoal|rh\b|gerente geral)'),
+    ('Serviços', r'\b(limpeza|cozinh|garcom|vigilante|porteiro|motorista|entregador|atendente|servicos gerais)'),
+    ('Indústria', r'\b(produc|industri|operador|mecanic|soldador|montador|manutenc|eletric|eletron|pedreiro|servente|pintor|almoxarif|metrologia|qualidade)'),
 ]
 _robots = {}
 VER = {'confirmadas': 0, 'outra_cidade': 0, 'nao_abriu': 0, 'sj_sem_confirmar': 0, 'duplicadas_2_cidades': 0}
@@ -54,8 +57,8 @@ def baixar(url):
 
 def area(titulo):
     t = norm(titulo)
-    for nome, chaves in AREAS:
-        if any(k in t for k in chaves): return nome
+    for nome, padrao in AREAS:
+        if re.search(padrao, t): return nome
     return 'Outras'
 
 def achar_jobs(o, acc):
@@ -173,7 +176,7 @@ def verificar(link):
             org = j.get('hiringOrganization')
             emp = org.get('name', '') if isinstance(org, dict) else ''
             c = cidade_de(cid) if cid else None
-            return dict(cidade=c, fora=bool(cid) and not c, empresa=emp)
+            return dict(cidade=c, fora=bool(cid) and not c, empresa=emp, data=data_ms(j.get('datePosted')), salario=salario(j))
     return None
 
 def main():
@@ -197,12 +200,13 @@ def main():
         for v in itens:
             vistos.setdefault(v['link'], set()).add(f['cidade'])
             v['g'] = re.sub(r'^Vaga de\s+', '', v['g'], flags=re.I)
-            t = v['t'] or ant.get(v['link'], {}).get('t') or agora  # sem data: usa 1ª vez que foi vista
-            if t < lim or v['link'] in novas: continue
-            ok = not generico
+            if v['link'] in novas: continue
+            a = ant.get(v['link'])
+            t, est, ok = v['t'], False, not generico
             if generico:
-                a = ant.get(v['link'])
-                if a and a.get('v'): v['c'], v['e'], ok = a['c'], a['e'], True
+                if a and a.get('v') and 'est' in a:  # já conferida e com a data tratada
+                    v['c'], v['e'], v['s'], ok = a['c'], a['e'], a['s'], True
+                    if not t: t, est = a['t'], a['est']
                 elif nver[0] < MAX_VERIF:
                     nver[0] += 1
                     r = verificar(v['link'])
@@ -211,9 +215,14 @@ def main():
                         VER['outra_cidade'] += 1; continue  # a vaga é de outra cidade
                     if r and r['cidade']: v['c'], ok = r['cidade'], True; VER['confirmadas'] += 1
                     if r and r['empresa']: v['e'] = r['empresa']
+                    if r: t, v['s'] = t or r['data'], v['s'] or r['salario']
+                if not ok and a and a.get('v'): v['c'], v['e'], ok = a['c'], a['e'], True
                 if not ok and f['cidade'] != LAV:
                     VER['sj_sem_confirmar'] += 1; continue  # sem confirmar a cidade, só mantém as de Lavras
-            novas[v['link']] = dict(c=v['c'], g=v['g'], e=v['e'], a=area(v['g']), s=v['s'], d='', t=t, link=v['link'], fonte=f['fonte'], v=ok)
+            if not t:  # a fonte não informou a data: usa a 1ª vez que a vaga foi vista
+                t, est = (a['t'] if a else agora), True
+            if t < lim: continue
+            novas[v['link']] = dict(c=v['c'], g=v['g'], e=v['e'], a=area(v['g']), s=v['s'], d='', t=t, est=est, link=v['link'], fonte=f['fonte'], v=ok)
         time.sleep(3)
     for l in [l for l in novas if novas[l]['fonte'] in ('BNE', 'InfoJobs') and len(vistos.get(l, ())) > 1]:
         VER['duplicadas_2_cidades'] += 1; del novas[l]  # apareceu nas páginas das duas cidades: provavelmente genérica
