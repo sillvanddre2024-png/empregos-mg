@@ -36,30 +36,59 @@ a.btn{display:inline-block;text-decoration:none}
 .note{font-size:.8rem;color:#64748b;margin:0 0 12px}
 .ver{text-align:center;font-size:.75rem;color:#94a3b8;margin:18px 0 0}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.tools{display:flex;gap:8px}
+.tools select{flex:1;margin-bottom:10px}
+#q{padding:13px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.crd h4{font-size:1.05rem;line-height:1.3;margin:6px 0 2px}
+.emp{font-size:.9rem;color:#475569}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.pil{background:#f1f5f9;border-radius:6px;padding:2px 8px;font-size:.75rem;color:#334155}
+.pil.new{background:#dcfce7;color:#166534;font-weight:700}
+.pil.sal{background:#ecfeff;color:#155e75;font-weight:700}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sec{background:#fff;border:1px solid #cbd5e1;color:#0f766e;padding:8px 12px}
+.sec.on{background:#fef3c7;border-color:#f59e0b;color:#92400e}
 </style>
 </head>
 <body>
 <header>
 <div class="top"><strong>Empregos Regional MG</strong><button type="button" class="btn" style="background:#f59e0b;color:#000" data-tab="anunciar">+ Vaga</button></div>
 <div class="tabs">
-<button type="button" class="cbtn act" data-city="Lavras">Lavras - MG</button>
-<button type="button" class="cbtn" data-city="São João Del Rei">São João Del Rei - MG</button>
+<button type="button" class="cbtn act" data-city="Lavras">Lavras</button>
+<button type="button" class="cbtn" data-city="São João Del Rei">São João del-Rei</button>
+<button type="button" class="cbtn" data-city="Ambas">As duas</button>
 </div>
 </header>
 
 <div class="box">
 <div id="t-vagas">
-<div class="ban">Vagas dos últimos 30 dias em Lavras e São João Del Rei, reunidas de RHs, BNE e outros sites. Toque na vaga para abrir o site de origem.</div>
-<input id="q" type="search" placeholder="Buscar cargo ou empresa..." autocomplete="off">
-<div class="flt">
-<button type="button" class="chp act" data-area="Todas">Todas</button>
-<button type="button" class="chp" data-area="Comércio">Comércio</button>
-<button type="button" class="chp" data-area="Indústria">Indústria</button>
-<button type="button" class="chp" data-area="Administrativo">Administrativo</button>
-<button type="button" class="chp" data-area="Estágio">Estágio</button>
-<button type="button" class="chp" data-area="Outras">Outras</button>
+<input id="q" type="search" placeholder="Buscar cargo ou empresa..." autocomplete="off" aria-label="Buscar vagas">
+<div class="tools">
+<select id="per" aria-label="Período"><option value="7">Última semana</option><option value="1">Últimas 24 horas</option><option value="30" selected>Últimos 30 dias</option></select>
+<select id="ord" aria-label="Ordem"><option value="data">Mais recentes</option><option value="az">Cargo (A-Z)</option><option value="emp">Empresa (A-Z)</option></select>
 </div>
-<div id="st" style="font-size:.85rem;color:#475569;margin-bottom:8px;font-weight:600"></div>
+<div class="flt">
+<button type="button" class="chp act" data-area="Todas"></button>
+<button type="button" class="chp" data-area="Comércio"></button>
+<button type="button" class="chp" data-area="Indústria"></button>
+<button type="button" class="chp" data-area="Administrativo"></button>
+<button type="button" class="chp" data-area="Estágio"></button>
+<button type="button" class="chp" data-area="Saúde"></button>
+<button type="button" class="chp" data-area="Serviços"></button>
+<button type="button" class="chp" data-area="Outras"></button>
+<button type="button" class="chp" data-area="Salvas"></button>
+</div>
+<div id="st" role="status" style="font-size:.85rem;color:#475569;margin-bottom:8px;font-weight:600"></div>
+<div id="lst"></div>
+<div class="crd" style="border-left-color:#2563eb">
+<strong>Procurar também no Google Vagas</strong>
+<p class="note" style="margin:6px 0 10px">Abre o Google com as vagas da última semana.</p>
+<div class="acts">
+<a class="btn" style="background:#2563eb" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=vagas+lavras+na+%C3%BAltima+semana&udm=8">Lavras</a>
+<a class="btn" style="background:#2563eb" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=vagas+sjdr+na+%C3%BAltima+semana&udm=8">São João del-Rei</a>
+<a class="btn sec" id="gq" target="_blank" rel="noopener noreferrer" href="#" hidden></a>
+</div>
+</div>
 <div class="crd" style="border-left-color:#d97706">
 <strong>Vagas do SINE (Governo de Minas)</strong>
 <p class="note" style="margin:6px 0 10px">O painel oficial do SINE mostra as vagas de todo o estado. Depois de abrir, filtre pelo município (Lavras ou São João del Rei).</p>
@@ -67,7 +96,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <a class="btn" style="background:#475569;margin-left:6px" target="_blank" rel="noopener noreferrer" href="https://empregabrasil.mte.gov.br/">Emprega Brasil</a>
 <p class="note" style="margin:10px 0 0">Atendimento presencial em Lavras: UAI, Praça Monsenhor Domingos Pinheiro, 79, Centro. Telefone 155 (confirme o horário antes de ir).</p>
 </div>
-<div id="lst"></div>
 </div>
 
 <div id="t-anunciar" class="hid crd">
@@ -76,7 +104,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <select id="vc"><option>Lavras</option><option>São João Del Rei</option></select>
 <input id="vg" placeholder="Cargo *">
 <input id="ve" placeholder="Empresa *">
-<select id="va"><option>Comércio</option><option>Indústria</option><option>Administrativo</option><option>Estágio</option></select>
+<select id="va"><option>Comércio</option><option>Indústria</option><option>Administrativo</option><option>Estágio</option><option>Saúde</option><option>Serviços</option><option>Outras</option></select>
 <input id="vs" placeholder="Salário">
 <input id="vw" type="tel" inputmode="numeric" placeholder="WhatsApp RH (DDD+Número)">
 <textarea id="vd" placeholder="Descrição e requisitos"></textarea>
@@ -99,7 +127,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 </div>
 
 <nav class="nav">
-<button type="button" class="nit act" id="n-vagas" data-tab="vagas">Vagas (30d)</button>
+<button type="button" class="nit act" id="n-vagas" data-tab="vagas">Vagas</button>
 <button type="button" class="nit" id="n-cv" data-tab="cv">Currículo</button>
 <button type="button" class="nit" id="n-anunciar" data-tab="anunciar">Anunciar</button>
 </nav>
@@ -109,11 +137,22 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   'use strict';
 
   var DAY = 86400000;
-  var VERSION = '7';
+  var VERSION = '8';
   var KEY_JOBS = 'vagas_usuario_v5';
   var KEY_CV = 'cv4';
   var state = { city: 'Lavras', area: 'Todas' };
   var shown = [];
+  var KEY_FAV = 'vagas_salvas';
+
+  // Categorias: a primeira que combinar vence. \b = começo de palavra.
+  var AREAS = [
+    ['Estágio', /\b(estagi|aprendiz|trainee)/],
+    ['Saúde', /\b(farmac|enferm|medic|dentista|fisioterap|nutricion|psicolog|cuidador)/],
+    ['Comércio', /\b(vend|caixa|balconista|repositor|promotor|loja|comercial|corretor|frentista)/],
+    ['Administrativo', /\b(administrativ|assistente|analista|secretar|recepcion|financeir|contab|departamento pessoal|rh\b|gerente geral)/],
+    ['Serviços', /\b(limpeza|cozinh|cozinha|garcom|vigilante|porteiro|motorista|entregador|atendente|servicos gerais)/],
+    ['Indústria', /\b(produc|industri|operador|mecanic|soldador|montador|manutenc|eletric|eletron|pedreiro|servente|pintor|almoxarif|metrologia|qualidade)/]
+  ];
 
   function $(id) { return document.getElementById(id); }
 
@@ -161,6 +200,42 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     save(KEY_JOBS, mine);
   }
 
+  function areaDe(g) {
+    var t = norm(g);
+    for (var i = 0; i < AREAS.length; i++) if (AREAS[i][1].test(t)) return AREAS[i][0];
+    return 'Outras';
+  }
+  // Tira códigos ("A0271 - ") e nomes todos em maiúsculas.
+  function titulo(s) {
+    s = String(s || '').replace(/^[A-Z]\d{3,}\s*-\s*/, '').trim();
+    if (s === s.toUpperCase()) s = s.toLowerCase().replace(/(^|[\s\-\/(])(\S)/g, function (m, a, b) { return a + b.toUpperCase(); });
+    return s;
+  }
+  function empresa(e) { return /^rhf talentos/i.test(e || '') ? 'RHF Talentos' : (e || 'Empresa não informada'); }
+
+  // Junta anúncios com o mesmo cargo, empresa e cidade (ex.: RHF no Pandapé e no InfoJobs).
+  function preparar(lista) {
+    var mapa = {}, saida = [];
+    lista.forEach(function (j) {
+      var o = {};
+      for (var k in j) o[k] = j[k];
+      o.g = titulo(j.g); o.e = empresa(j.e); o.a = areaDe(o.g);
+      // BNE e InfoJobs antigos gravavam a data da coleta, não a da publicação.
+      o.est = j.est != null ? j.est : /^(BNE|InfoJobs)$/.test(j.fonte || '');
+      o.id = [o.c, norm(o.g).replace(/[^a-z0-9]+/g, ' ').replace(/\b(de|da|do)\b */g, ''), norm(o.e)].join('|');
+      o.links = o.link ? [{ url: o.link, fonte: o.fonte || 'site' }] : [];
+      var a = mapa[o.id];
+      if (!a) { mapa[o.id] = o; saida.push(o); return; }
+      o.links.forEach(function (l) { a.links.push(l); });
+      a.s = a.s || o.s;
+      // Data informada pela fonte vale mais que a data da coleta.
+      if ((a.est && !o.est) || (a.est === o.est && (o.t || 0) > (a.t || 0))) { a.t = o.t; a.est = o.est; }
+    });
+    return saida;
+  }
+
+  function favs() { var f = load(KEY_FAV, []); return Array.isArray(f) ? f : []; }
+
   function syncButtons() {
     document.querySelectorAll('.cbtn').forEach(function (b) {
       b.classList.toggle('act', b.getAttribute('data-city') === state.city);
@@ -171,36 +246,86 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   }
 
   function draw() {
-    var q = norm($('q').value.trim());
-    var lim = Date.now() - 30 * DAY;
-    var f = ext.concat(mine).filter(function (j) {
-      return j.c === state.city &&
-        (!j.t || j.t >= lim) &&
-        (state.area === 'Todas' || j.a === state.area) &&
-        (!q || norm(j.g).indexOf(q) > -1 || norm(j.e).indexOf(q) > -1);
-    }).sort(function (a, b) { return (b.t || 0) - (a.t || 0); });
+    var termo = $('q').value.trim();
+    var palavras = norm(termo).split(/\s+/).filter(Boolean);
+    var dias = +$('per').value, ordem = $('ord').value;
+    var lim = Date.now() - dias * DAY;
+    var salvas = favs();
 
+    // Tudo que passa por cidade, período e texto (a categoria vem depois, para contar os botões).
+    var base = preparar(ext.concat(mine)).filter(function (j) {
+      if (state.city !== 'Ambas' && j.c !== state.city) return false;
+      var txt = norm([j.g, j.e, j.a, j.c].join(' '));
+      return palavras.every(function (p) { return txt.indexOf(p) > -1; });
+    });
+    var recentes = base.filter(function (j) { return !j.t || j.t >= lim; });
+    var doFiltro = function (area) {
+      if (area === 'Salvas') return base.filter(function (j) { return salvas.indexOf(j.id) > -1; });
+      return area === 'Todas' ? recentes : recentes.filter(function (j) { return j.a === area; });
+    };
+    document.querySelectorAll('.chp').forEach(function (b) {
+      var a = b.getAttribute('data-area');
+      b.textContent = (a === 'Salvas' ? '★ Salvas' : a) + ' (' + doFiltro(a).length + ')';
+    });
+
+    var f = doFiltro(state.area).slice().sort(function (a, b) {
+      if (ordem === 'az') return a.g.localeCompare(b.g, 'pt-BR');
+      if (ordem === 'emp') return a.e.localeCompare(b.e, 'pt-BR');
+      return (a.est - b.est) || ((b.t || 0) - (a.t || 0));
+    });
     shown = f;
-    $('st').textContent = 'Vagas em ' + state.city + ' (últimos 30 dias): ' + f.length;
+    $('st').textContent = f.length + (f.length === 1 ? ' vaga' : ' vagas') + (state.city === 'Ambas' ? ' nas duas cidades' : ' em ' + state.city);
+
+    var gq = $('gq');
+    gq.hidden = !termo;
+    if (termo) {
+      gq.textContent = 'Buscar “' + termo + '”';
+      gq.href = 'https://www.google.com/search?udm=8&q=' + encodeURIComponent('vagas ' + termo + ' ' + (state.city === 'Ambas' ? 'Lavras ou São João del Rei' : state.city));
+    }
+
     var l = $('lst');
     if (!f.length) {
-      l.innerHTML = '<div class="crd">Nenhuma vaga encontrada. Tente outro filtro ou toque em “+ Vaga” para anunciar.</div>';
+      l.innerHTML = '<div class="crd">Nenhuma vaga encontrada. Tente outra palavra, um período maior ou a opção “As duas” cidades. Abaixo há a busca no Google.</div>';
       return;
     }
     l.innerHTML = f.map(function (j, i) {
-      var dias = Math.floor((Date.now() - (j.t || Date.now())) / DAY);
-      var quando = dias <= 0 ? 'Hoje' : 'Há ' + dias + 'd';
-      var btn;
-      if (j.link && /^https?:\/\//.test(j.link)) btn = '<a class="btn" target="_blank" rel="noopener noreferrer" href="' + esc(j.link) + '">Ver vaga em ' + esc(j.fonte || 'site') + '</a>';
-      else if (!waNumber(j.w)) btn = '<button type="button" class="btn" disabled>Sem WhatsApp informado</button>';
-      else btn = '<button type="button" class="btn" data-zap="' + i + '">Candidatar pelo WhatsApp</button>';
+      var d = Math.max(0, Math.floor((Date.now() - (j.t || Date.now())) / DAY));
+      var quando = d === 0 ? 'hoje' : d === 1 ? 'ontem' : 'há ' + d + ' dias';
+      quando = (j.est ? 'Encontrada ' : 'Publicada ') + quando;
+      var botoes = j.links.filter(function (x) { return /^https?:\/\//.test(x.url); }).slice(0, 3).map(function (x, n) {
+        return '<a class="btn' + (n ? ' sec' : '') + '" target="_blank" rel="noopener noreferrer" href="' + esc(x.url) + '">' + (n ? '' : 'Ver vaga · ') + esc(x.fonte) + '</a>';
+      }).join('');
+      if (!botoes) botoes = waNumber(j.w) ? '<button type="button" class="btn" data-zap="' + i + '">Candidatar pelo WhatsApp</button>' : '<button type="button" class="btn" disabled>Sem contato informado</button>';
+      var salva = salvas.indexOf(j.id) > -1;
       return '<div class="crd">' +
-        '<small style="color:#0f766e;font-weight:700">' + esc(j.a) + ' • ' + quando + (j.fonte ? '<span class="tag">' + esc(j.fonte) + '</span>' : '') + '</small>' +
-        '<h4 style="margin:4px 0">' + esc(j.g) + (j.s ? ' - ' + esc(j.s) : '') + '</h4>' +
-        '<div style="font-size:.85rem;color:#475569">' + esc(j.e) + ' (' + esc(j.c) + ')</div>' +
-        (j.d ? '<p style="font-size:.9rem;margin:8px 0">' + esc(j.d) + '</p>' : '<div style="height:8px"></div>') +
-        btn + '</div>';
+        '<div class="meta" style="margin:0"><span class="pil">' + esc(j.a) + '</span><span class="pil' + (!j.est && d <= 2 ? ' new' : '') + '">' + quando + '</span></div>' +
+        '<h4>' + esc(j.g) + '</h4>' +
+        '<div class="emp">' + esc(j.e) + ' · ' + esc(j.c) + '</div>' +
+        '<div class="meta">' + (j.s ? '<span class="pil sal">' + esc(j.s) + '</span>' : '') + (j.links.length > 1 ? '<span class="pil">' + j.links.length + ' anúncios iguais reunidos</span>' : '') + '</div>' +
+        (j.d ? '<p style="font-size:.9rem;margin:0 0 10px">' + esc(j.d) + '</p>' : '') +
+        '<div class="acts">' + botoes +
+        '<button type="button" class="btn sec' + (salva ? ' on' : '') + '" data-fav="' + i + '" aria-pressed="' + salva + '">' + (salva ? '★ Salva' : '☆ Salvar') + '</button>' +
+        '<button type="button" class="btn sec" data-share="' + i + '">Enviar</button>' +
+        '</div></div>';
     }).join('');
+  }
+
+  function favoritar(i) {
+    var j = shown[i];
+    if (!j) return;
+    var f = favs(), p = f.indexOf(j.id);
+    if (p > -1) f.splice(p, 1); else f.push(j.id);
+    save(KEY_FAV, f);
+    draw();
+  }
+
+  function enviar(i) {
+    var j = shown[i];
+    if (!j) return;
+    var url = j.links[0] ? j.links[0].url : location.href;
+    var texto = 'Vaga: ' + j.g + ' - ' + j.e + ' (' + j.c + ')';
+    if (navigator.share) navigator.share({ title: j.g, text: texto, url: url }).catch(function (e) { console.error('ERRO', e.message); });
+    else window.open('https://wa.me/?text=' + encodeURIComponent(texto + '\n' + url), '_blank', 'noopener');
   }
 
   function setCity(c) { state.city = c; syncButtons(); draw(); }
@@ -268,16 +393,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   }
 
   document.addEventListener('click', function (ev) {
-    var t = ev.target.closest('[data-tab],[data-city],[data-area],[data-act],[data-zap]');
+    var t = ev.target.closest('[data-tab],[data-city],[data-area],[data-act],[data-zap],[data-fav],[data-share]');
     if (!t) return;
     if (t.hasAttribute('data-tab')) tab(t.getAttribute('data-tab'));
     else if (t.hasAttribute('data-city')) setCity(t.getAttribute('data-city'));
     else if (t.hasAttribute('data-area')) setArea(t.getAttribute('data-area'));
+    else if (t.hasAttribute('data-fav')) favoritar(parseInt(t.getAttribute('data-fav'), 10));
+    else if (t.hasAttribute('data-share')) enviar(parseInt(t.getAttribute('data-share'), 10));
     else if (t.hasAttribute('data-zap')) zap(parseInt(t.getAttribute('data-zap'), 10));
     else if (t.getAttribute('data-act') === 'add') addJob();
     else if (t.getAttribute('data-act') === 'cv') saveCv();
   });
   $('q').addEventListener('input', draw);
+  $('per').addEventListener('change', draw);
+  $('ord').addEventListener('change', draw);
 
   function rotuloVersao() {
     $('ver').textContent = 'Versão ' + VERSION + (atualizado ? ' • vagas atualizadas em ' + new Date(atualizado).toLocaleString('pt-BR') : '');
@@ -287,7 +416,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   fetch('./vagas.json', { cache: 'no-cache' })
     .then(function (r) { return r.json(); })
     .then(function (d) { ext = Array.isArray(d.vagas) ? d.vagas : []; atualizado = d.atualizado || 0; rotuloVersao(); draw(); })
-    .catch(function () {});
+    .catch(function (e) { console.error('ERRO', e.message); });
 
   // Service Worker: registra e recarrega uma vez quando uma versão nova assume o controle.
   if ('serviceWorker' in navigator) {
@@ -301,7 +430,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
         .then(function (reg) { return reg.update(); })
-        .catch(function () {});
+        .catch(function (e) { console.error('ERRO', e.message); });
     });
   }
 })();
