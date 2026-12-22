@@ -1,6 +1,18 @@
 {
- "atualizado": 1797884999670,
+ "atualizado": 1797900600599,
  "vagas": [
+  {
+   "c": "Lavras",
+   "g": "Cozinheiro Júnior",
+   "e": "L'ENERGIE",
+   "a": "Outras",
+   "s": "",
+   "d": "",
+   "t": 1797900600599,
+   "link": "https://www.infojobs.com.br/vaga-de-cozinheiro-junior-em-minas-gerais__12269893.aspx",
+   "fonte": "InfoJobs",
+   "v": true
+  },
   {
    "c": "São João Del Rei",
    "g": "Promotor De Vendas",
@@ -166,18 +178,6 @@
    "d": "",
    "t": 1797884999670,
    "link": "https://www.infojobs.com.br/vaga-de-gerente-unidade-operacional-i-facilities-em-minas-gerais__12047934.aspx",
-   "fonte": "InfoJobs",
-   "v": true
-  },
-  {
-   "c": "Lavras",
-   "g": "Cozinheiro",
-   "e": "L'ENERGIE",
-   "a": "Outras",
-   "s": "",
-   "d": "",
-   "t": 1797884149120,
-   "link": "https://www.infojobs.com.br/vaga-de-cozinheiro-em-minas-gerais__12269900.aspx",
    "fonte": "InfoJobs",
    "v": true
   },
@@ -687,18 +687,6 @@
   },
   {
    "c": "Lavras",
-   "g": "Ajudante De Cozinha",
-   "e": "L'ENERGIE",
-   "a": "Outras",
-   "s": "",
-   "d": "",
-   "t": 1797881201183,
-   "link": "https://www.infojobs.com.br/vaga-de-ajudante-cozinha-em-minas-gerais__12269882.aspx",
-   "fonte": "InfoJobs",
-   "v": true
-  },
-  {
-   "c": "Lavras",
    "g": "Meio Oficial",
    "e": "L'ENERGIE",
    "a": "Outras",
@@ -706,6 +694,18 @@
    "d": "",
    "t": 1797881201183,
    "link": "https://www.infojobs.com.br/vaga-de-meio-oficial-em-minas-gerais__12269914.aspx",
+   "fonte": "InfoJobs",
+   "v": true
+  },
+  {
+   "c": "Lavras",
+   "g": "Ajudante De Cozinha",
+   "e": "L'ENERGIE",
+   "a": "Outras",
+   "s": "",
+   "d": "",
+   "t": 1797881201183,
+   "link": "https://www.infojobs.com.br/vaga-de-ajudante-cozinha-em-minas-gerais__12269882.aspx",
    "fonte": "InfoJobs",
    "v": true
   },
