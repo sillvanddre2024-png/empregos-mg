@@ -1,6 +1,19 @@
 {
- "atualizado": 1798442101418,
+ "atualizado": 1798462330403,
  "vagas": [
+  {
+   "c": "Lavras",
+   "g": "Social Media",
+   "e": "RHF Talentos",
+   "a": "Outras",
+   "s": "",
+   "d": "",
+   "t": 1797984000000,
+   "est": false,
+   "link": "https://rhflavras.pandape.infojobs.com.br/Detail/4055819",
+   "fonte": "RHF Talentos",
+   "v": true
+  },
   {
    "c": "Lavras",
    "g": "MECÂNICO - ALIANÇA VALTRA - LAVRAS",
@@ -172,6 +185,19 @@
   },
   {
    "c": "Lavras",
+   "g": "Auxiliar de Manutenção II",
+   "e": "RHF Talentos",
+   "a": "Indústria",
+   "s": "",
+   "d": "",
+   "t": 1797811200000,
+   "est": false,
+   "link": "https://rhflavras.pandape.infojobs.com.br/Detail/4048014",
+   "fonte": "RHF Talentos",
+   "v": true
+  },
+  {
+   "c": "Lavras",
    "g": "Auxiliar De Manutenção II",
    "e": "RHF TALENTOS UNIDADE LAVRAS LTDA",
    "a": "Indústria",
@@ -211,6 +237,32 @@
   },
   {
    "c": "Lavras",
+   "g": "Almoxarife de Obras",
+   "e": "RHF Talentos",
+   "a": "Indústria",
+   "s": "R$ 1.800,00",
+   "d": "",
+   "t": 1797206400000,
+   "est": false,
+   "link": "https://rhflavras.pandape.infojobs.com.br/Detail/4030723",
+   "fonte": "RHF Talentos",
+   "v": true
+  },
+  {
+   "c": "Lavras",
+   "g": "Operador de Logística",
+   "e": "RHF Talentos",
+   "a": "Indústria",
+   "s": "",
+   "d": "",
+   "t": 1797206400000,
+   "est": false,
+   "link": "https://rhflavras.pandape.infojobs.com.br/Detail/4028111",
+   "fonte": "RHF Talentos",
+   "v": true
+  },
+  {
+   "c": "Lavras",
    "g": "Almoxarife De Obras",
    "e": "RHF TALENTOS UNIDADE LAVRAS LTDA",
    "a": "Indústria",
@@ -246,6 +298,19 @@
    "est": false,
    "link": "https://www.infojobs.com.br/vaga-de-operador-logistica-em-minas-gerais__12305121.aspx",
    "fonte": "InfoJobs",
+   "v": true
+  },
+  {
+   "c": "Lavras",
+   "g": "Assistente de Departamento Pessoal",
+   "e": "RHF Talentos",
+   "a": "Administrativo",
+   "s": "",
+   "d": "",
+   "t": 1796860800000,
+   "est": false,
+   "link": "https://rhflavras.pandape.infojobs.com.br/Detail/4021761",
+   "fonte": "RHF Talentos",
    "v": true
   },
   {
@@ -290,6 +355,97 @@
   {
    "c": "Lavras",
    "g": "Eletricista Industrial",
+   "e": "RHF Talentos",
+   "a": "Indústria",
+   "s": "",
+   "d": "",
+   "t": 1796774400000,
+   "est": false,
+   "link": "https://rhflavras.pandape.infojobs.com.br/Detail/4016566",
+   "fonte": "RHF Talentos",
+   "v": true
+  },
+  {
+   "c": "Lavras",
+   "g": "Técnico Eletrônico",
+   "e": "RHF Talentos",
+   "a": "Indústria",
+   "s": "",
+   "d": "",
+   "t": 1796774400000,
+   "est": false,
+   "link": "https://rhflavras.pandape.infojobs.com.br/Detail/4016557",
+   "fonte": "RHF Talentos",
+   "v": true
+  },
+  {
+   "c": "Lavras",
+   "g": "Operador de Utilidades",
+   "e": "RHF Talentos",
+   "a": "Indústria",
+   "s": "",
+   "d": "",
+   "t": 1796774400000,
+   "est": false,
+   "link": "https://rhflavras.pandape.infojobs.com.br/Detail/4016556",
+   "fonte": "RHF Talentos",
+   "v": true
+  },
+  {
+   "c": "Lavras",
+   "g": "Auxiliar Operacional",
+   "e": "RHF Talentos",
+   "a": "Outras",
+   "s": "R$ 2.000,00",
+   "d": "",
+   "t": 1796774400000,
+   "est": false,
+   "link": "https://rhflavras.pandape.infojobs.com.br/Detail/4015597",
+   "fonte": "RHF Talentos",
+   "v": true
+  },
+  {
+   "c": "Lavras",
+   "g": "Cozinheiro de Restaurante",
+   "e": "RHF Talentos",
+   "a": "Serviços",
+   "s": "",
+   "d": "",
+   "t": 1796774400000,
+   "est": false,
+   "link": "https://rhflavras.pandape.infojobs.com.br/Detail/4015566",
+   "fonte": "RHF Talentos",
+   "v": true
+  },
+  {
+   "c": "Lavras",
+   "g": "Supervisor de Produção Industrial",
+   "e": "RHF Talentos",
+   "a": "Indústria",
+   "s": "",
+   "d": "",
+   "t": 1796774400000,
+   "est": false,
+   "link": "https://rhflavras.pandape.infojobs.com.br/Detail/4015487",
+   "fonte": "RHF Talentos",
+   "v": true
+  },
+  {
+   "c": "Lavras",
+   "g": "Mecânico de Manutenção I",
+   "e": "RHF Talentos",
+   "a": "Indústria",
+   "s": "",
+   "d": "",
+   "t": 1796774400000,
+   "est": false,
+   "link": "https://rhflavras.pandape.infojobs.com.br/Detail/4014303",
+   "fonte": "RHF Talentos",
+   "v": true
+  },
+  {
+   "c": "Lavras",
+   "g": "Eletricista Industrial",
    "e": "RHF TALENTOS UNIDADE LAVRAS LTDA",
    "a": "Indústria",
    "s": "",
@@ -328,15 +484,15 @@
   },
   {
    "c": "Lavras",
-   "g": "Auxiliar Operacional",
-   "e": "RHF TALENTOS UNIDADE LAVRAS LTDA",
-   "a": "Outras",
-   "s": "R$ 2.000",
+   "g": "Técnico de Qualidade",
+   "e": "RHF Talentos",
+   "a": "Indústria",
+   "s": "",
    "d": "",
-   "t": 1796774400000,
+   "t": 1796601600000,
    "est": false,
-   "link": "https://www.infojobs.com.br/vaga-de-auxiliar-operacional-em-minas-gerais__12293620.aspx",
-   "fonte": "InfoJobs",
+   "link": "https://rhflavras.pandape.infojobs.com.br/Detail/4007630",
+   "fonte": "RHF Talentos",
    "v": true
   },
   {
@@ -367,7 +523,9 @@
   }
  ],
  "velhas": {
+  "https://www.infojobs.com.br/vaga-de-ajudante-mecanico-em-minas-gerais__12016677.aspx": 1789430400000,
   "https://www.infojobs.com.br/vaga-de-auxiliar-limpeza-,-lider-encarregado-lavras-em-minas-gerais__12176366.aspx": 1793491200000,
-  "https://www.infojobs.com.br/vaga-de-cozinheiroa-jr-lavras-mg-em-minas-gerais__12245480.aspx": 1795478400000
+  "https://www.infojobs.com.br/vaga-de-cozinheiroa-jr-lavras-mg-em-minas-gerais__12245480.aspx": 1795478400000,
+  "https://www.infojobs.com.br/vaga-de-auxiliar-limpeza-mart-minas-sao-joao-del-rei-escala-5x2-em-minas-gerais__12010369.aspx": 1789171200000
  }
 }
