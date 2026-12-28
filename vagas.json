@@ -1,6 +1,19 @@
 {
- "atualizado": 1798462330403,
+ "atualizado": 1798483408533,
  "vagas": [
+  {
+   "c": "Lavras",
+   "g": "Vendedor Externo",
+   "e": "Costa Lavos",
+   "a": "Comércio",
+   "s": "",
+   "d": "",
+   "t": 1798416000000,
+   "est": false,
+   "link": "https://www.infojobs.com.br/vaga-de-vendedor-externo-em-minas-gerais__12332848.aspx",
+   "fonte": "InfoJobs",
+   "v": true
+  },
   {
    "c": "Lavras",
    "g": "Social Media",
@@ -302,32 +315,6 @@
   },
   {
    "c": "Lavras",
-   "g": "Assistente de Departamento Pessoal",
-   "e": "RHF Talentos",
-   "a": "Administrativo",
-   "s": "",
-   "d": "",
-   "t": 1796860800000,
-   "est": false,
-   "link": "https://rhflavras.pandape.infojobs.com.br/Detail/4021761",
-   "fonte": "RHF Talentos",
-   "v": true
-  },
-  {
-   "c": "Lavras",
-   "g": "Assistente De Departamento Pessoal",
-   "e": "RHF TALENTOS UNIDADE LAVRAS LTDA",
-   "a": "Administrativo",
-   "s": "",
-   "d": "",
-   "t": 1796860800000,
-   "est": false,
-   "link": "https://www.infojobs.com.br/vaga-de-assistente-departamento-pessoal-em-minas-gerais__12299182.aspx",
-   "fonte": "InfoJobs",
-   "v": true
-  },
-  {
-   "c": "Lavras",
    "g": "A0006 - REPOSITOR MERCADORIA",
    "e": "Farmácias Indiana",
    "a": "Comércio",
@@ -492,6 +479,19 @@
    "t": 1796601600000,
    "est": false,
    "link": "https://rhflavras.pandape.infojobs.com.br/Detail/4007630",
+   "fonte": "RHF Talentos",
+   "v": true
+  },
+  {
+   "c": "Lavras",
+   "g": "Técnico de Metrologia",
+   "e": "RHF Talentos",
+   "a": "Indústria",
+   "s": "",
+   "d": "",
+   "t": 1796601600000,
+   "est": false,
+   "link": "https://rhflavras.pandape.infojobs.com.br/Detail/4007619",
    "fonte": "RHF Talentos",
    "v": true
   },
