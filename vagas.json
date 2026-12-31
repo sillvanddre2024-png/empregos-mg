@@ -1,5 +1,5 @@
 {
- "atualizado": 1798656185346,
+ "atualizado": 1798677970867,
  "vagas": [
   {
    "c": "Lavras",
@@ -25,6 +25,19 @@
    "est": false,
    "link": "https://rhflavras.pandape.infojobs.com.br/Detail/4066076",
    "fonte": "RHF Talentos",
+   "v": true
+  },
+  {
+   "c": "Lavras",
+   "g": "A0012 - BALC. MEDICAMENTO",
+   "e": "Farmácias Indiana",
+   "a": "Saúde",
+   "s": "",
+   "d": "",
+   "t": 1798588800000,
+   "est": false,
+   "link": "https://www.infojobs.com.br/vaga-de-a0012-balc-medicamento-em-minas-gerais__12339170.aspx",
+   "fonte": "InfoJobs",
    "v": true
   },
   {
@@ -468,38 +481,13 @@
    "link": "https://rhflavras.pandape.infojobs.com.br/Detail/4015487",
    "fonte": "RHF Talentos",
    "v": true
-  },
-  {
-   "c": "Lavras",
-   "g": "Meio Oficial",
-   "e": "L'ENERGIE",
-   "a": "Outras",
-   "s": "R$ 2.186",
-   "d": "",
-   "t": 1796083200000,
-   "est": false,
-   "link": "https://www.infojobs.com.br/vaga-de-meio-oficial-em-minas-gerais__12269914.aspx",
-   "fonte": "InfoJobs",
-   "v": true
-  },
-  {
-   "c": "Lavras",
-   "g": "Cozinheiro Júnior",
-   "e": "L'ENERGIE",
-   "a": "Serviços",
-   "s": "R$ 2.459",
-   "d": "",
-   "t": 1796083200000,
-   "est": false,
-   "link": "https://www.infojobs.com.br/vaga-de-cozinheiro-junior-em-minas-gerais__12269893.aspx",
-   "fonte": "InfoJobs",
-   "v": true
   }
  ],
  "velhas": {
   "https://www.infojobs.com.br/vaga-de-auxiliar-limpeza-,-lider-encarregado-lavras-em-minas-gerais__12176366.aspx": 1793491200000,
   "https://www.infojobs.com.br/vaga-de-ajudante-mecanico-em-minas-gerais__12016677.aspx": 1789430400000,
-  "https://www.infojobs.com.br/vaga-de-cozinheiroa-jr-lavras-mg-em-minas-gerais__12245480.aspx": 1795478400000,
+  "https://www.infojobs.com.br/vaga-de-meio-oficial-em-minas-gerais__12269914.aspx": 1796083200000,
+  "https://www.infojobs.com.br/vaga-de-cozinheiro-junior-em-minas-gerais__12269893.aspx": 1796083200000,
   "https://www.infojobs.com.br/vaga-de-auxiliar-limpeza-mart-minas-sao-joao-del-rei-escala-5x2-em-minas-gerais__12010369.aspx": 1789171200000
  }
 }
