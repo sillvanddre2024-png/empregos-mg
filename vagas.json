@@ -1,5 +1,5 @@
 {
- "atualizado": 1798677970867,
+ "atualizado": 1798700339315,
  "vagas": [
   {
    "c": "Lavras",
@@ -63,19 +63,6 @@
    "t": 1798588800000,
    "est": false,
    "link": "https://www.infojobs.com.br/vaga-de-operador-estacionamento-shopping-cidade-da-serra-em-minas-gerais__12338797.aspx",
-   "fonte": "InfoJobs",
-   "v": true
-  },
-  {
-   "c": "Lavras",
-   "g": "Doméstica Meio Período",
-   "e": "RHF TALENTOS UNIDADE LAVRAS LTDA",
-   "a": "Outras",
-   "s": "",
-   "d": "",
-   "t": 1798588800000,
-   "est": false,
-   "link": "https://www.infojobs.com.br/vaga-de-domestica-meio-periodo-em-minas-gerais__12338389.aspx",
    "fonte": "InfoJobs",
    "v": true
   },
@@ -486,8 +473,9 @@
  "velhas": {
   "https://www.infojobs.com.br/vaga-de-auxiliar-limpeza-,-lider-encarregado-lavras-em-minas-gerais__12176366.aspx": 1793491200000,
   "https://www.infojobs.com.br/vaga-de-ajudante-mecanico-em-minas-gerais__12016677.aspx": 1789430400000,
-  "https://www.infojobs.com.br/vaga-de-meio-oficial-em-minas-gerais__12269914.aspx": 1796083200000,
   "https://www.infojobs.com.br/vaga-de-cozinheiro-junior-em-minas-gerais__12269893.aspx": 1796083200000,
+  "https://www.infojobs.com.br/vaga-de-meio-oficial-em-minas-gerais__12269914.aspx": 1796083200000,
+  "https://www.infojobs.com.br/vaga-de-cozinheiroa-jr-lavras-mg-em-minas-gerais__12245480.aspx": 1795478400000,
   "https://www.infojobs.com.br/vaga-de-auxiliar-limpeza-mart-minas-sao-joao-del-rei-escala-5x2-em-minas-gerais__12010369.aspx": 1789171200000
  }
 }
